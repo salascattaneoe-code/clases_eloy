@@ -119,9 +119,9 @@
     </main>
   </div>
 
+  <!-- Firebase & Lógica (sin Authentication) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, collection, onSnapshot, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -135,7 +135,6 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
 
     const BASE_PATH = "artifacts/clases-con-eloy/public/data";
@@ -162,19 +161,17 @@
 
     let pendingPhotoBase64 = null;
 
-    signInAnonymously(auth).then(() => {
-      onSnapshot(settingsRef, (snap) => {
-        if (snap.exists()) settings = { ...settings, ...snap.data() };
-        fillSettingsUI();
-      });
+    onSnapshot(settingsRef, (snap) => {
+      if (snap.exists()) settings = { ...settings, ...snap.data() };
+      fillSettingsUI();
+    }, (err) => console.error("Error leyendo configuración:", err));
 
-      onSnapshot(bookingsCol, (snap) => {
-        const list = snap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-        renderBookings(list);
-      });
-    });
+    onSnapshot(bookingsCol, (snap) => {
+      const list = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      renderBookings(list);
+    }, (err) => console.error("Error leyendo reservas:", err));
 
     window.checkPin = () => {
       const val = document.getElementById("pinInput").value.trim();
@@ -255,14 +252,12 @@
       }
     };
 
-    // UI de configuración
     const dayLabels = [
       { k: 1, name: "Lunes" }, { k: 2, name: "Martes" }, { k: 3, name: "Miércoles" },
       { k: 4, name: "Jueves" }, { k: 5, name: "Viernes" }, { k: 6, name: "Sábado" }, { k: 0, name: "Domingo" }
     ];
 
     function fillSettingsUI() {
-      // Avatar
       const av = document.getElementById("profeAvatar");
       const prev = document.getElementById("profilePreview");
       const photo = pendingPhotoBase64 || settings.photo;
@@ -276,7 +271,6 @@
       document.getElementById("bioInput").value = settings.bio || "";
       document.getElementById("newPinInput").value = settings.pin || "1234";
 
-      // Horarios semanales
       const wContainer = document.getElementById("weeklyInputs");
       wContainer.innerHTML = dayLabels.map(d => `
         <div>
@@ -285,7 +279,6 @@
         </div>
       `).join("");
 
-      // Fechas bloqueadas
       const bList = document.getElementById("blockedDatesList");
       const blocked = settings.blockedDates || [];
       bList.innerHTML = blocked.length === 0
@@ -321,7 +314,6 @@
       await setDoc(settingsRef, { ...settings, blockedDates }, { merge: true });
     };
 
-    // Comprimir foto de perfil antes de guardar
     document.getElementById("photoInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
