@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clases con Eloy | Matemática e Inglés Online</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- ========================================== -->
+    <!-- NAVBAR FIJA                                -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo y Marca -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div id="nav-avatar-wrapper" class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-display font-extrabold text-base shadow-sm overflow-hidden group-hover:bg-indigo-700 transition-colors">
+                        E
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="nav-brand-name" class="font-display font-bold text-slate-900 leading-tight text-base">Clases con Eloy</span>
+                        <span class="text-[11px] font-medium text-slate-500 leading-tight">Matemática & Inglés</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav id="public-nav-links" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#materias" class="hover:text-indigo-600 transition-colors">Materias</a>
+                    <a href="#reservar" class="hover:text-indigo-600 transition-colors font-semibold text-indigo-600">Reservar</a>
+                    <a href="#preguntas" class="hover:text-indigo-600 transition-colors">Preguntas</a>
+                    <a href="#sobre-mi" class="hover:text-indigo-600 transition-colors">Sobre mí</a>
+                </nav>
+
+                <!-- Acciones Derecha -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#reservar" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-all shadow-sm">
+                        <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                        Reservar clase
+                    </a>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#materias" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Materias</a>
+            <a href="#reservar" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-600 hover:bg-indigo-50">Reservar</a>
+            <a href="#preguntas" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Preguntas</a>
+            <a href="#sobre-mi" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Sobre mí</a>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- VISTA 1: SITIO WEB PÚBLICO                 -->
+    <!-- ========================================== -->
+    <main id="public-view" class="fade-in">
+
+        <!-- HERO SECTION CENTRADO Y LIMPIO -->
+        <section class="bg-white border-b border-slate-200/80 pt-14 pb-16 sm:pt-20 sm:pb-24">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+                <!-- Etiqueta verde exacta -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-semibold">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    100% Online por Google Meet
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                    Clases de apoyo de <span class="text-indigo-600">Matemática</span> e <span class="text-indigo-600">Inglés</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                    Para <strong>Primaria (4° a 7° grado)</strong> y <strong>Secundaria (1° a 3° año)</strong>. Explicaciones claras, sin vueltas y a tu ritmo.
+                </p>
+
+                <!-- Botón CTA único -->
+                <div class="flex items-center justify-center pt-2">
+                    <a href="#reservar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 text-white font-semibold text-base hover:bg-indigo-700 shadow-md shadow-indigo-200/70 transition-all">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        Reservar clase
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERIAS -->
+        <section id="materias" class="py-16 sm:py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Materias</span>
+                    <h2 class="mt-2 text-3xl font-extrabold text-slate-900">¿En qué materia necesitás apoyo?</h2>
+                    <p class="mt-3 text-slate-600">
+                        Acompañamiento personalizado para <strong>Primaria (4° a 7°)</strong> y <strong>Secundaria (1° a 3°)</strong>.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Matemática -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 mb-5">
+                                <i data-lucide="calculator" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Matemática</h3>
+                            <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                                Acompañamiento práctico paso a paso para entender cada tema con claridad y resolver ejercicios con seguridad.
+                            </p>
+                        </div>
+                        <button type="button" onclick="quickSelectSubject('Matemática')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-sm hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer">
+                            Reservar Matemática
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Inglés -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 mb-5">
+                                <i data-lucide="languages" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Inglés</h3>
+                            <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                                Acompañamiento práctico para llevar la materia al día, practicar en clase y llegar tranquilo a tus entregas y evaluaciones.
+                            </p>
+                        </div>
+                        <button type="button" onclick="quickSelectSubject('Inglés')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-sm hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer">
+                            Reservar Inglés
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CÓMO FUNCIONA -->
+        <section class="py-14 bg-white border-y border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Simple y rápido</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">¿Cómo funciona?</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center space-y-2.5">
+                        <div class="w-10 h-10 rounded-full bg-indigo-600 text-white font-display font-extrabold text-sm flex items-center justify-center mx-auto">1</div>
+                        <h3 class="font-bold text-slate-900 text-base">Elegís materia y horario</h3>
+                        <p class="text-sm text-slate-600">Seleccionás Matemática o Inglés, tu año o grado y un bloque libre del calendario.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center space-y-2.5">
+                        <div class="w-10 h-10 rounded-full bg-indigo-600 text-white font-display font-extrabold text-sm flex items-center justify-center mx-auto">2</div>
+                        <h3 class="font-bold text-slate-900 text-base">Subís tu guía o tema</h3>
+                        <p class="text-sm text-slate-600">Me contás qué necesitan repasar y podés adjuntar un PDF o foto de la carpeta.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center space-y-2.5">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-display font-extrabold text-sm flex items-center justify-center mx-auto">3</div>
+                        <h3 class="font-bold text-slate-900 text-base">Te conectás a Google Meet</h3>
+                        <p class="text-sm text-slate-600">Recibís el link de la videollamada al instante y nos conectamos el día acordado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TURNERO INTERACTIVO EN 3 PASOS             -->
+        <!-- ========================================== -->
+        <section id="reservar" class="py-16 sm:py-24 bg-indigo-50/40 border-b border-slate-200/80">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Turnero Online
+                    </span>
+                    <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Reservá tu clase</h2>
+                    <p class="mt-2 text-slate-600 text-sm sm:text-base">Elegí materia, horario y contame qué tema necesitan ver.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 overflow-hidden">
+                    <!-- Barra de progreso -->
+                    <div id="booking-progress-bar" class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+                            <span id="step-label-1" class="text-indigo-600">1. Materia y Nivel</span>
+                            <span id="step-label-2">2. Fecha y Horario</span>
+                            <span id="step-label-3">3. Datos y Material</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div id="progress-fill" class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: 33.33%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 1: MATERIA Y NIVEL -->
+                    <div id="booking-step-1" class="p-6 sm:p-8 space-y-6 fade-in">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-900 mb-3">1. Elegí la materia</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" onclick="selectOption('subject', 'Matemática', this)" class="option-subject flex items-center gap-3 p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 text-left transition-all cursor-pointer">
+                                    <div class="w-10 h-10 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                                        <i data-lucide="calculator" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 text-sm">Matemática</div>
+                                        <div class="text-xs text-slate-500">Fracciones, ecuaciones, geometría...</div>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="selectOption('subject', 'Inglés', this)" class="option-subject flex items-center gap-3 p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all cursor-pointer">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="languages" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 text-sm">Inglés</div>
+                                        <div class="text-xs text-slate-500">Gramática, verbos, TPs, oral...</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Nivel -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-900 mb-3">2. ¿En qué nivel está el alumno?</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <button type="button" onclick="selectLevel('Primaria', this)" class="option-level py-3 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-sm font-semibold text-slate-700 transition-all cursor-pointer">Primaria</button>
+                                <button type="button" onclick="selectLevel('1° año Sec.', this)" class="option-level py-3 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 text-sm font-semibold text-indigo-700 transition-all cursor-pointer">1° año Sec.</button>
+                                <button type="button" onclick="selectLevel('2° año Sec.', this)" class="option-level py-3 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-sm font-semibold text-slate-700 transition-all cursor-pointer">2° año Sec.</button>
+                                <button type="button" onclick="selectLevel('3° año Sec.', this)" class="option-level py-3 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-sm font-semibold text-slate-700 transition-all cursor-pointer">3° año Sec.</button>
+                            </div>
+
+                            <!-- BANNER CONDICIONAL DE PRIMARIA -->
+                            <div id="primary-grade-banner" class="hidden mt-4 p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 space-y-3 fade-in">
+                                <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+                                    <i data-lucide="backpack" class="w-4 h-4 text-emerald-600"></i>
+                                    <span>¿Qué grado de Primaria cursás?</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="selectPrimaryGrade('4° grado', this)" class="option-grade px-4 py-2 rounded-xl text-xs font-bold border-2 border-emerald-200 bg-white text-emerald-800 hover:border-emerald-400 transition-all cursor-pointer">4° grado</button>
+                                    <button type="button" onclick="selectPrimaryGrade('5° grado', this)" class="option-grade px-4 py-2 rounded-xl text-xs font-bold border-2 border-emerald-200 bg-white text-emerald-800 hover:border-emerald-400 transition-all cursor-pointer">5° grado</button>
+                                    <button type="button" onclick="selectPrimaryGrade('6° grado', this)" class="option-grade px-4 py-2 rounded-xl text-xs font-bold border-2 border-emerald-200 bg-white text-emerald-800 hover:border-emerald-400 transition-all cursor-pointer">6° grado</button>
+                                    <button type="button" onclick="selectPrimaryGrade('7° grado', this)" class="option-grade px-4 py-2 rounded-xl text-xs font-bold border-2 border-emerald-200 bg-white text-emerald-800 hover:border-emerald-400 transition-all cursor-pointer">7° grado</button>
+                                </div>
+                                <p id="primary-grade-error" class="hidden text-xs font-semibold text-rose-600 flex items-center gap-1">
+                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Por favor elegí el grado de Primaria (4° a 7°) para continuar.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Motivo -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-900 mb-3">3. ¿Cuál es el motivo de la clase?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <button type="button" onclick="selectOption('goal', 'Preparar una prueba', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 text-xs sm:text-sm font-semibold text-indigo-900 transition-all cursor-pointer">
+                                    <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-600 shrink-0"></i> Preparar una prueba
+                                </button>
+                                <button type="button" onclick="selectOption('goal', 'Hacer tarea / TP', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all cursor-pointer">
+                                    <i data-lucide="book-open" class="w-4 h-4 text-slate-400 shrink-0"></i> Hacer tarea / TP
+                                </button>
+                                <button type="button" onclick="selectOption('goal', 'Entender un tema desde cero', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all cursor-pointer">
+                                    <i data-lucide="lightbulb" class="w-4 h-4 text-slate-400 shrink-0"></i> Entender desde cero
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button type="button" onclick="validateStep1AndContinue()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-all cursor-pointer">
+                                Elegir fecha y horario
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2: FECHA Y HORARIO -->
+                    <div id="booking-step-2" class="hidden p-6 sm:p-8 space-y-6 fade-in">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="block text-sm font-bold text-slate-900">Elegí el día</label>
+                                <span class="text-xs text-slate-500">Próximos días</span>
+                            </div>
+                            <div id="days-container" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="block text-sm font-bold text-slate-900">Horarios disponibles</label>
+                                <span class="text-xs text-slate-500">Duración: 60 min</span>
+                            </div>
+                            <div id="times-container" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                            <p id="time-error" class="hidden mt-2 text-xs font-semibold text-rose-600 flex items-center gap-1">
+                                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Elegí un horario libre para continuar.
+                            </p>
+                        </div>
+
+                        <div class="pt-2 flex items-center justify-between gap-3">
+                            <button type="button" onclick="goToStep(1)" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all cursor-pointer">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver
+                            </button>
+                            <button type="button" onclick="validateStep2AndContinue()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-all cursor-pointer">
+                                Continuar
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3: DATOS Y MATERIAL (PDF / IMAGEN) -->
+                    <div id="booking-step-3" class="hidden p-6 sm:p-8 space-y-5 fade-in">
+                        <div id="step3-summary-pill" class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs font-semibold text-indigo-900"></div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="input-student-name" class="block text-sm font-bold text-slate-900 mb-1.5">Nombre del alumno *</label>
+                                <input type="text" id="input-student-name" placeholder="Ej: Valentino Gómez" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-900 mb-1.5">¿Quién reserva? *</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" onclick="selectOption('booker', 'Soy mamá/papá', this)" class="option-booker py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 text-xs font-bold text-indigo-800 transition-all cursor-pointer">Soy mamá/papá</button>
+                                    <button type="button" onclick="selectOption('booker', 'Soy el alumno', this)" class="option-booker py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-slate-300 transition-all cursor-pointer">Soy el alumno</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="input-whatsapp" class="block text-sm font-bold text-slate-900 mb-1.5">WhatsApp de contacto *</label>
+                            <input type="tel" id="input-whatsapp" placeholder="Ej: 11 5544-3322" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <div>
+                            <label for="input-topic" class="block text-sm font-bold text-slate-900 mb-1.5">Contame el tema o fecha de examen *</label>
+                            <textarea id="input-topic" rows="3" placeholder="Ej: Tiene prueba de fracciones el viernes y le cuesta sumar con distinto denominador..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <!-- Adjuntar PDF o Imagen -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-900 mb-1.5">
+                                Carpeta, guía o consignas (PDF o imagen) <span class="text-slate-400 font-normal">(opcional)</span>
+                            </label>
+                            <label for="input-file" class="flex flex-col items-center justify-center gap-1.5 w-full p-5 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100/80 hover:border-indigo-400 transition-all cursor-pointer text-center">
+                                <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                    <i data-lucide="file-up" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-slate-700">Tocá para subir un PDF o foto</span>
+                                <span class="text-xs text-slate-500">Formatos: .PDF, JPG, PNG (máx. 650 KB)</span>
+                                <input type="file" id="input-file" accept=".pdf,image/*" class="hidden" onchange="handleFileSelect(this)">
+                            </label>
+
+                            <div id="file-preview-box" class="hidden mt-3 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 flex items-center justify-between gap-3 fade-in">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div id="file-preview-thumb" class="w-12 h-12 rounded-lg bg-white border border-indigo-100 flex items-center justify-center shrink-0 overflow-hidden"></div>
+                                    <div class="min-w-0">
+                                        <p id="file-preview-name" class="text-sm font-bold text-slate-900 truncate"></p>
+                                        <p id="file-preview-size" class="text-xs text-slate-500"></p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="removeAttachedFile()" class="p-2 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0" title="Quitar archivo">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p id="step3-error" class="hidden text-xs font-semibold text-rose-600 flex items-center gap-1">
+                            <i data-lucide="alert-circle" class="w-4 h-4"></i> Completá el nombre, WhatsApp y el tema para confirmar.
+                        </p>
+
+                        <div class="pt-2 flex items-center justify-between gap-3">
+                            <button type="button" onclick="goToStep(2)" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all cursor-pointer">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver
+                            </button>
+                            <button type="button" onclick="confirmBooking()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 shadow-md shadow-emerald-200 transition-all cursor-pointer">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                Confirmar reserva
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CONFIRMACIÓN -->
+                    <div id="booking-confirmation" class="hidden p-6 sm:p-8 text-center space-y-6 fade-in">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-slate-900">¡Clase reservada con éxito!</h3>
+                            <p class="text-sm text-slate-600 mt-1">Ya quedó agendada con <span id="conf-profe-name">Eloy</span>.</p>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 text-left space-y-3 text-sm">
+                            <div class="flex justify-between gap-2 border-b border-slate-200 pb-2">
+                                <span class="text-slate-500">Alumno:</span>
+                                <span id="conf-student" class="font-bold text-slate-900 text-right"></span>
+                            </div>
+                            <div class="flex justify-between gap-2 border-b border-slate-200 pb-2">
+                                <span class="text-slate-500">Materia y nivel:</span>
+                                <span id="conf-subject" class="font-bold text-indigo-700 text-right"></span>
+                            </div>
+                            <div class="flex justify-between gap-2 border-b border-slate-200 pb-2">
+                                <span class="text-slate-500">Fecha y hora:</span>
+                                <span id="conf-datetime" class="font-bold text-slate-900 text-right"></span>
+                            </div>
+                            <div id="conf-file-row" class="hidden flex justify-between gap-2 border-b border-slate-200 pb-2">
+                                <span class="text-slate-500">Archivo adjunto:</span>
+                                <span id="conf-file-name" class="font-semibold text-emerald-700 text-right truncate max-w-[200px]"></span>
+                            </div>
+                            <div class="pt-1 space-y-2">
+                                <span class="text-slate-500 block">Link de Google Meet:</span>
+                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                                    <a id="conf-meet-btn" href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm hover:bg-indigo-700 transition-colors">
+                                        <i data-lucide="video" class="w-4 h-4"></i>
+                                        Abrir Google Meet
+                                    </a>
+                                    <button type="button" onclick="copyTextToClipboard(bookingState.meetLink, 'Link de Google Meet copiado')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-100 transition-colors cursor-pointer">
+                                        <i data-lucide="copy" class="w-4 h-4"></i>
+                                        Copiar link
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-1">
+                            <button type="button" onclick="openWhatsAppModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 shadow-sm transition-all cursor-pointer">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                Enviar resumen por WhatsApp
+                            </button>
+                            <button type="button" onclick="resetBooking()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all cursor-pointer">
+                                Reservar otra clase
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREGUNTAS FRECUENTES (SIN PREGUNTAS SOBRE GOOGLE MEET) -->
+        <section id="preguntas" class="py-16 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Dudas comunes</span>
+                    <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Preguntas frecuentes</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                        <button type="button" onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
+                            <span>¿Cuáles son las formas de pago?</span>
+                            <i id="faq-icon-1" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                        </button>
+                        <div id="faq-content-1" class="hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Las clases se abonan por transferencia bancaria o Mercado Pago (alias). Al confirmar el turno por WhatsApp te paso los datos para abonar la clase suelta o un pack mensual.
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                        <button type="button" onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
+                            <span>¿Cómo hago si necesito reprogramar o cancelar?</span>
+                            <i id="faq-icon-2" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                        </button>
+                        <div id="faq-content-2" class="hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Podés reprogramar sin costo avisando por WhatsApp con al menos <strong>24 horas de anticipación</strong> para liberar ese horario para otro alumno.
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                        <button type="button" onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
+                            <span>¿Sirve para preparar pruebas o recuperatorios?</span>
+                            <i id="faq-icon-3" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                        </button>
+                        <div id="faq-content-3" class="hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            ¡Sí! Podemos repasar los temas clave de la evaluación, resolver modelos de prueba y despejar las dudas puntuales antes del examen.
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                        <button type="button" onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
+                            <span>¿Cómo puedo enviar la tarea, guía o carpeta antes de la clase?</span>
+                            <i id="faq-icon-4" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                        </button>
+                        <div id="faq-content-4" class="hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Podés subir un PDF o fotos directamente en el Paso 3 del turnero al reservar, o enviármelos por WhatsApp antes de empezar para aprovechar al máximo los 60 minutos.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE MÍ (UBICADO MÁS ABAJO, ANTES DEL FOOTER) -->
+        <section id="sobre-mi" class="py-16 bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-8">
+                    <!-- Foto de perfil o Avatar con inicial E -->
+                    <div class="shrink-0">
+                        <div id="about-photo-wrapper" class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-indigo-600 border-4 border-indigo-50 shadow-md overflow-hidden flex items-center justify-center text-white">
+                            <!-- Renderizado dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Texto Sobre mí -->
+                    <div class="space-y-3 text-center md:text-left">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Sobre mí</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            ¡Hola! Soy <span id="about-profe-name">Eloy</span>
+                        </h2>
+                        <p id="about-profe-bio" class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm">
+            <div class="max-w-6xl mx-auto px-4">
+                <p id="footer-brand-name" class="font-display font-bold text-white text-base">Clases con Eloy • Matemática & Inglés</p>
+                <p class="mt-1">Primaria (4° a 7°) y Secundaria (1° a 3°)</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- MODAL WHATSAPP -->
+    <div id="whatsapp-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 text-emerald-600 font-bold">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Resumen para WhatsApp</span>
+                </div>
+                <button onclick="closeWhatsAppModal()" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="whatsapp-preview-text" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-sm text-slate-800 whitespace-pre-line leading-relaxed"></div>
+            <div class="flex gap-2 pt-2">
+                <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition-colors">
+                    Abrir en WhatsApp
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <button onclick="closeWhatsAppModal()" class="py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">Guardado</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA JAVASCRIPT Y LOCALSTORAGE           -->
+    <!-- ========================================== -->
+    <!-- LÓGICA JAVASCRIPT CON FIREBASE EN TIEMPO REAL -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // CONFIGURACIÓN DE FIREBASE
+        // Para subir a Vercel, reemplazá los valores de vercelFirebaseConfig con los de tu proyecto en Firebase Console.
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'clases-con-eloy';
+        const vercelFirebaseConfig = {
+            apiKey: "AIzaSyA_6xt1I4lYd0vJwKwbetCfY5IQ7q_01f0",
+            authDomain: "clases-de-apoyo-e29b3.firebaseapp.com",
+            projectId: "clases-de-apoyo-e29b3",
+            storageBucket: "clases-de-apoyo-e29b3.firebasestorage.app",
+            messagingSenderId: "807258450401",
+            appId: "1:807258450401:web:f670cdaed8266a7e1a4aa0"
+        };
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : vercelFirebaseConfig;
+
+        const defaultData = {
+            profile: {
+                name: 'Eloy',
+                bio: 'Acabo de pasar a 4° año del secundario y doy clases de apoyo de Matemática e Inglés para Primaria (4° a 7° grado) y Secundaria (1° a 3° año).\n\nComo terminé hace muy poco el ciclo básico, tengo todos los temas súper frescos. Enseño con paciencia, ejercicios prácticos y explicaciones claras para que puedas preguntar sin vergüenza hasta entender todo.',
+                whatsapp: '5491155443322',
+                meetLink: 'https://meet.google.com/new',
+                photoDataUrl: ''
+            },
+            weeklySchedule: {
+                1: { label: 'Lunes', enabled: true, slots: ['16:00', '17:30', '19:00'] },
+                2: { label: 'Martes', enabled: true, slots: ['16:00', '17:30', '19:00'] },
+                3: { label: 'Miércoles', enabled: true, slots: ['17:30', '19:00'] },
+                4: { label: 'Jueves', enabled: true, slots: ['16:00', '17:30', '19:00'] },
+                5: { label: 'Viernes', enabled: true, slots: ['16:00', '17:30'] },
+                6: { label: 'Sábado', enabled: true, slots: ['10:00', '11:30'] },
+                0: { label: 'Domingo', enabled: false, slots: [] }
+            },
+            blockedDates: [],
+            bookings: []
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let appData = JSON.parse(JSON.stringify(defaultData));
+        let generatedCalendarDays = [];
+
+        const bookingState = {
+            subject: 'Matemática',
+            level: '1° año Sec.',
+            primaryGrade: '',
+            goal: 'Preparar una prueba',
+            dateISO: '',
+            dateLabel: '',
+            time: '',
+            studentName: '',
+            booker: 'Soy mamá/papá',
+            whatsapp: '',
+            topic: '',
+            file: null,
+            meetLink: ''
+        };
+
+        function formatDateLabel(iso) {
+            const [y, m, d] = iso.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            return `${days[dateObj.getDay()]} ${d} ${months[dateObj.getMonth()]}`;
+        }
+
+        async function initApp() {
+            renderProfileInPublic();
+            lucide.createIcons();
+
+            if (!firebaseConfig || firebaseConfig.apiKey === 'TU_API_KEY') {
+                showToast('Modo local: configurá tus claves de Firebase para sincronizar en la nube.');
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+
+                startRealtimeListeners();
+            } catch (error) {
+                console.error('Error conectando con Firebase:', error);
+                showToast('Error al conectar con la base de datos.');
+            }
+        }
+
+        function startRealtimeListeners() {
+            if (!db) return;
+
+            // Escuchar configuración del profesor (perfil, horarios, fechas bloqueadas)
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+            onSnapshot(settingsRef, (snap) => {
+                if (snap.exists()) {
+                    const remote = snap.data();
+                    appData.profile = { ...defaultData.profile, ...(remote.profile || {}) };
+                    appData.weeklySchedule = remote.weeklySchedule || defaultData.weeklySchedule;
+                    appData.blockedDates = remote.blockedDates || [];
+                    renderProfileInPublic();
+                    if (!document.getElementById('booking-step-2').classList.contains('hidden')) {
+                        renderDynamicCalendar();
+                    }
+                }
+            }, (error) => {
+                console.error('Error leyendo configuración:', error); showToast('No se pudo leer configuración. Revisá las reglas de Firestore.');
+            });
+
+            // Escuchar reservas en tiempo real para bloquear horarios ya tomados
+            const bookingsRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+            onSnapshot(bookingsRef, (snapshot) => {
+                appData.bookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (!document.getElementById('booking-step-2').classList.contains('hidden')) {
+                    renderDynamicCalendar();
+                }
+            }, (error) => {
+                console.error('Error leyendo reservas:', error); showToast('No se pudo leer reservas. Revisá las reglas de Firestore.');
+            });
+        }
+
+        function renderProfileInPublic() {
+            const name = appData.profile.name || 'Eloy';
+            const initial = name.charAt(0).toUpperCase();
+
+            document.getElementById('nav-brand-name').textContent = `Clases con ${name}`;
+            document.getElementById('about-profe-name').textContent = name;
+            document.getElementById('about-profe-bio').textContent = appData.profile.bio || defaultData.profile.bio;
+            document.getElementById('footer-brand-name').textContent = `Clases con ${name} • Matemática & Inglés`;
+            document.getElementById('conf-profe-name').textContent = name;
+
+            const navAvatar = document.getElementById('nav-avatar-wrapper');
+            const photoWrapper = document.getElementById('about-photo-wrapper');
+            if (appData.profile.photoDataUrl) {
+                navAvatar.innerHTML = `<img src="${appData.profile.photoDataUrl}" alt="Foto de ${name}" class="w-full h-full object-cover">`;
+                photoWrapper.innerHTML = `<img src="${appData.profile.photoDataUrl}" alt="Foto de ${name}" class="w-full h-full object-cover">`;
+            } else {
+                navAvatar.innerHTML = `<span class="select-none">${initial}</span>`;
+                photoWrapper.innerHTML = `<span class="font-display font-extrabold text-5xl select-none">${initial}</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        function quickSelectSubject(subject) {
+            bookingState.subject = subject;
+            const buttons = document.querySelectorAll('.option-subject');
+            buttons.forEach(btn => {
+                const isMatch = btn.textContent.includes(subject);
+                btn.classList.toggle('border-indigo-600', isMatch);
+                btn.classList.toggle('bg-indigo-50/50', isMatch);
+                btn.classList.toggle('border-slate-200', !isMatch);
+                btn.classList.toggle('bg-white', !isMatch);
+            });
+            goToStep(1);
+            document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // ------------------------------------------
+        // TURNERO: PASO 1
+        // ------------------------------------------
+        function selectOption(field, value, btnElement) {
+            bookingState[field] = value;
+            document.querySelectorAll(`.option-${field}`).forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'text-indigo-800', 'text-indigo-900');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            btnElement.classList.remove('border-slate-200', 'bg-white');
+            btnElement.classList.add('border-indigo-600', 'bg-indigo-50/50');
+            if (field === 'booker') btnElement.classList.add('text-indigo-800');
+        }
+
+        function selectLevel(level, btnElement) {
+            bookingState.level = level;
+            document.querySelectorAll('.option-level').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'text-indigo-700');
+                btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+            });
+            btnElement.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+            btnElement.classList.add('border-indigo-600', 'bg-indigo-50/50', 'text-indigo-700');
+
+            const banner = document.getElementById('primary-grade-banner');
+            if (level === 'Primaria') {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+                bookingState.primaryGrade = '';
+                document.getElementById('primary-grade-error').classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function selectPrimaryGrade(grade, btnElement) {
+            bookingState.primaryGrade = grade;
+            document.getElementById('primary-grade-error').classList.add('hidden');
+            document.querySelectorAll('.option-grade').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+                btn.classList.add('bg-white', 'text-emerald-800', 'border-emerald-200');
+            });
+            btnElement.classList.remove('bg-white', 'text-emerald-800', 'border-emerald-200');
+            btnElement.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        }
+
+        function validateStep1AndContinue() {
+            if (bookingState.level === 'Primaria' && !bookingState.primaryGrade) {
+                document.getElementById('primary-grade-error').classList.remove('hidden');
+                return;
+            }
+            goToStep(2);
+        }
+
+        function goToStep(step) {
+            document.getElementById('booking-step-1').classList.add('hidden');
+            document.getElementById('booking-step-2').classList.add('hidden');
+            document.getElementById('booking-step-3').classList.add('hidden');
+            document.getElementById('booking-confirmation').classList.add('hidden');
+            document.getElementById('booking-progress-bar').classList.remove('hidden');
+
+            document.getElementById(`booking-step-${step}`).classList.remove('hidden');
+            document.getElementById('progress-fill').style.width = `${(step / 3) * 100}%`;
+
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`step-label-${i}`).classList.toggle('text-indigo-600', i <= step);
+            }
+
+            if (step === 2) renderDynamicCalendar();
+            if (step === 3) {
+                const levelDisplay = bookingState.level === 'Primaria'
+                    ? `Primaria (${bookingState.primaryGrade})`
+                    : bookingState.level;
+                document.getElementById('step3-summary-pill').innerHTML = `
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200">${bookingState.subject}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200">${levelDisplay}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200">${bookingState.dateLabel} • ${bookingState.time} hs</span>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        // ------------------------------------------
+        // TURNERO: PASO 2 (CALENDARIO DINÁMICO)
+        // ------------------------------------------
+        function renderDynamicCalendar() {
+            generatedCalendarDays = [];
+            const dayNamesShort = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            const today = new Date();
+
+            for (let i = 0; i < 14 && generatedCalendarDays.length < 6; i++) {
+                const d = new Date(today);
+                d.setDate(today.getDate() + i);
+                const dow = d.getDay();
+                const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                const dayConfig = appData.weeklySchedule[dow];
+                const isBlocked = appData.blockedDates.includes(iso);
+
+                if (dayConfig && dayConfig.enabled && dayConfig.slots.length > 0) {
+                    generatedCalendarDays.push({
+                        iso,
+                        short: dayNamesShort[dow],
+                        num: d.getDate(),
+                        label: formatDateLabel(iso),
+                        blocked: isBlocked,
+                        slots: [...dayConfig.slots].sort()
+                    });
+                }
+            }
+
+            const daysContainer = document.getElementById('days-container');
+            const timesContainer = document.getElementById('times-container');
+            daysContainer.innerHTML = '';
+            timesContainer.innerHTML = '';
+
+            const availableDays = generatedCalendarDays.filter(d => !d.blocked);
+            if (availableDays.length === 0) {
+                daysContainer.innerHTML = `<p class="col-span-full text-sm text-slate-500 p-4 bg-slate-50 rounded-xl border border-slate-200">No hay días disponibles en este momento.</p>`;
+                return;
+            }
+
+            if (!availableDays.some(d => d.iso === bookingState.dateISO)) {
+                bookingState.dateISO = availableDays[0].iso;
+                bookingState.dateLabel = availableDays[0].label;
+                bookingState.time = '';
+            }
+
+            generatedCalendarDays.forEach(day => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                if (day.blocked) {
+                    btn.disabled = true;
+                    btn.className = 'flex flex-col items-center justify-center py-3 px-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed';
+                    btn.innerHTML = `
+                        <span class="text-xs font-medium uppercase">${day.short}</span>
+                        <span class="text-lg font-extrabold line-through">${day.num}</span>
+                        <span class="text-[9px] font-bold uppercase text-rose-500">Bloq.</span>
+                    `;
+                } else {
+                    const isSelected = day.iso === bookingState.dateISO;
+                    btn.onclick = () => {
+                        bookingState.dateISO = day.iso;
+                        bookingState.dateLabel = day.label;
+                        bookingState.time = '';
+                        document.getElementById('time-error').classList.add('hidden');
+                        renderDynamicCalendar();
+                    };
+                    btn.className = `flex flex-col items-center justify-center py-3 px-2 rounded-xl border-2 transition-all cursor-pointer ${
+                        isSelected
+                            ? 'border-indigo-600 bg-indigo-50/70 text-indigo-700'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="text-xs font-medium uppercase">${day.short}</span>
+                        <span class="text-lg font-extrabold">${day.num}</span>
+                    `;
+                }
+                daysContainer.appendChild(btn);
+            });
+
+            const activeDay = availableDays.find(d => d.iso === bookingState.dateISO);
+            if (!activeDay) return;
+
+            activeDay.slots.forEach(slotTime => {
+                const isBooked = appData.bookings.some(b => b.dateISO === activeDay.iso && b.time === slotTime);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                if (isBooked) {
+                    btn.disabled = true;
+                    btn.className = 'py-3 px-4 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-sm font-medium cursor-not-allowed flex items-center justify-between';
+                    btn.innerHTML = `<span>${slotTime} hs</span><span class="text-[10px] uppercase font-bold">Ocupado</span>`;
+                } else {
+                    const isSelected = bookingState.time === slotTime;
+                    btn.onclick = () => {
+                        bookingState.time = slotTime;
+                        document.getElementById('time-error').classList.add('hidden');
+                        renderDynamicCalendar();
+                    };
+                    btn.className = `py-3 px-4 rounded-xl border-2 text-sm font-bold transition-all cursor-pointer flex items-center justify-between ${
+                        isSelected
+                            ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
+                            : 'border-slate-200 bg-white text-slate-800 hover:border-indigo-400'
+                    }`;
+                    btn.innerHTML = `<span>${slotTime} hs</span><span class="text-[10px] uppercase ${isSelected ? 'text-indigo-100' : 'text-emerald-600'}">Libre</span>`;
+                }
+                timesContainer.appendChild(btn);
+            });
+        }
+
+        function validateStep2AndContinue() {
+            if (!bookingState.time) {
+                document.getElementById('time-error').classList.remove('hidden');
+                return;
+            }
+            goToStep(3);
+        }
+
+        // ------------------------------------------
+        // TURNERO: PASO 3 (ARCHIVO PDF / IMAGEN Y CONFIRMACIÓN)
+        // ------------------------------------------
+        function handleFileSelect(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (file.size > 650 * 1024) {
+                showToast('El archivo supera los 650 KB. Elegí uno más liviano o envialo por WhatsApp.');
+                input.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                bookingState.file = {
+                    name: file.name,
+                    size: file.size,
+                    type: file.type,
+                    dataUrl: e.target.result
+                };
+                renderAttachedFilePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderAttachedFilePreview() {
+            const box = document.getElementById('file-preview-box');
+            const thumb = document.getElementById('file-preview-thumb');
+            const nameEl = document.getElementById('file-preview-name');
+            const sizeEl = document.getElementById('file-preview-size');
+
+            if (!bookingState.file) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            nameEl.textContent = bookingState.file.name;
+            sizeEl.textContent = `${(bookingState.file.size / 1024).toFixed(1)} KB`;
+
+            if (bookingState.file.type === 'application/pdf' || bookingState.file.name.toLowerCase().endsWith('.pdf')) {
+                thumb.innerHTML = `<div class="flex flex-col items-center text-rose-600"><i data-lucide="file-text" class="w-6 h-6"></i><span class="text-[9px] font-extrabold">PDF</span></div>`;
+            } else {
+                thumb.innerHTML = `<img src="${bookingState.file.dataUrl}" alt="Vista previa" class="w-full h-full object-cover">`;
+            }
+            lucide.createIcons();
+        }
+
+        function removeAttachedFile() {
+            bookingState.file = null;
+            document.getElementById('input-file').value = '';
+            renderAttachedFilePreview();
+        }
+
+        async function confirmBooking() {
+            const name = document.getElementById('input-student-name').value.trim();
+            const whatsapp = document.getElementById('input-whatsapp').value.trim();
+            const topic = document.getElementById('input-topic').value.trim();
+            const errorEl = document.getElementById('step3-error');
+
+            if (!name || !whatsapp || !topic) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            bookingState.studentName = name;
+            bookingState.whatsapp = whatsapp;
+            bookingState.topic = topic;
+            bookingState.meetLink = appData.profile.meetLink || 'https://meet.google.com/new';
+
+            const newBooking = {
+                createdAt: Date.now(),
+                studentName: bookingState.studentName,
+                booker: bookingState.booker,
+                whatsapp: bookingState.whatsapp,
+                subject: bookingState.subject,
+                level: bookingState.level,
+                primaryGrade: bookingState.primaryGrade,
+                goal: bookingState.goal,
+                dateISO: bookingState.dateISO,
+                dateLabel: bookingState.dateLabel,
+                time: bookingState.time,
+                topic: bookingState.topic,
+                file: bookingState.file,
+                meetLink: bookingState.meetLink,
+                paid: false
+            };
+
+            if (db) {
+                try {
+                    const bookingsRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+                    await addDoc(bookingsRef, newBooking);
+                } catch (error) {
+                    console.error('Error guardando reserva:', error);
+                    showToast('Hubo un error al guardar la reserva. Intentá de nuevo.');
+                    return;
+                }
+            } else {
+                appData.bookings.unshift({ id: String(Date.now()), ...newBooking });
+            }
+
+            document.getElementById('booking-step-3').classList.add('hidden');
+            document.getElementById('booking-progress-bar').classList.add('hidden');
+            document.getElementById('booking-confirmation').classList.remove('hidden');
+
+            const levelText = newBooking.level === 'Primaria'
+                ? `Primaria (${newBooking.primaryGrade})`
+                : newBooking.level;
+
+            document.getElementById('conf-student').textContent = `${newBooking.studentName} (${newBooking.booker})`;
+            document.getElementById('conf-subject').textContent = `${newBooking.subject} • ${levelText}`;
+            document.getElementById('conf-datetime').textContent = `${newBooking.dateLabel} a las ${newBooking.time} hs`;
+            document.getElementById('conf-meet-btn').href = newBooking.meetLink;
+
+            const fileRow = document.getElementById('conf-file-row');
+            if (newBooking.file) {
+                fileRow.classList.remove('hidden');
+                document.getElementById('conf-file-name').textContent = newBooking.file.name;
+            } else {
+                fileRow.classList.add('hidden');
+            }
+
+            showToast('¡Clase reservada y sincronizada en tiempo real!');
+            lucide.createIcons();
+        }
+
+        function resetBooking() {
+            bookingState.time = '';
+            bookingState.file = null;
+            document.getElementById('input-student-name').value = '';
+            document.getElementById('input-whatsapp').value = '';
+            document.getElementById('input-topic').value = '';
+            document.getElementById('input-file').value = '';
+            renderAttachedFilePreview();
+            goToStep(1);
+        }
+
+        // ------------------------------------------
+        // UTILIDADES
+        // ------------------------------------------
+        function openWhatsAppModal() {
+            const levelText = bookingState.level === 'Primaria'
+                ? `Primaria (${bookingState.primaryGrade})`
+                : bookingState.level;
+            const fileText = bookingState.file ? `\n• Archivo adjunto: ${bookingState.file.name}` : '';
+            const msg = `¡Hola ${appData.profile.name}! Reservé una clase de apoyo:\n\n• Alumno: ${bookingState.studentName} (${bookingState.booker})\n• Materia: ${bookingState.subject} - ${levelText}\n• Fecha y hora: ${bookingState.dateLabel} a las ${bookingState.time} hs\n• Tema: ${bookingState.topic}${fileText}\n• Link Google Meet: ${bookingState.meetLink}`;
+
+            const cleanPhone = (appData.profile.whatsapp || '').replace(/\D/g, '');
+            document.getElementById('whatsapp-preview-text').textContent = msg;
+            document.getElementById('whatsapp-direct-link').href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+            document.getElementById('whatsapp-modal').classList.remove('hidden');
+        }
+
+        function closeWhatsAppModal() {
+            document.getElementById('whatsapp-modal').classList.add('hidden');
+        }
+
+        function toggleFaq(num) {
+            document.getElementById(`faq-content-${num}`).classList.toggle('hidden');
+            document.getElementById(`faq-icon-${num}`).classList.toggle('rotate-180');
+        }
+
+        function copyTextToClipboard(text, message) {
+            const temp = document.createElement('input');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(message || 'Copiado al portapapeles');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        // Exponer funciones al ámbito global para los eventos inline del HTML
+        Object.assign(window, {
+            bookingState,
+            toggleMobileMenu,
+            quickSelectSubject,
+            selectOption,
+            selectLevel,
+            selectPrimaryGrade,
+            validateStep1AndContinue,
+            goToStep,
+            validateStep2AndContinue,
+            handleFileSelect,
+            removeAttachedFile,
+            confirmBooking,
+            resetBooking,
+            openWhatsAppModal,
+            closeWhatsAppModal,
+            toggleFaq,
+            copyTextToClipboard
+        });
+
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>

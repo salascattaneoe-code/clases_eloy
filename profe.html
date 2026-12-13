@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Profe | Clases con Eloy</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900 min-h-screen">
+
+    <!-- ========================================== -->
+    <!-- PANTALLA DE ACCESO CON PIN                 -->
+    <!-- ========================================== -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-slate-50">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-7 sm:p-8 border border-slate-200 shadow-xl shadow-slate-200/60 text-center space-y-6 fade-in">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mx-auto shadow-md shadow-indigo-200">
+                <i data-lucide="lock" class="w-7 h-7"></i>
+            </div>
+            <div class="space-y-1">
+                <h1 class="text-2xl font-extrabold text-slate-900">Panel de Profesor</h1>
+                <p class="text-sm text-slate-500">Ingresá tu PIN para administrar tus clases y horarios.</p>
+            </div>
+
+            <form onsubmit="handlePinLogin(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="pin-input" inputmode="numeric" maxlength="8" placeholder="Ingresá tu PIN" class="w-full text-center tracking-[0.35em] font-bold text-lg px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <p id="pin-error" class="hidden mt-2 text-xs font-semibold text-rose-600">PIN incorrecto. Intentá nuevamente.</p>
+                </div>
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer">
+                    Entrar al panel
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-[11px] text-slate-400">PIN inicial por defecto: <strong class="text-slate-600">1234</strong> (podés cambiarlo adentro)</p>
+                <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Volver a la web pública
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PANEL DE ADMINISTRACIÓN (OCULTO HASTA PIN) -->
+    <!-- ========================================== -->
+    <div id="dashboard-wrapper" class="hidden fade-in">
+        <!-- NAVBAR PROFE -->
+        <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-2.5">
+                        <div id="profe-nav-avatar" class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-display font-extrabold text-base shadow-sm overflow-hidden">
+                            E
+                        </div>
+                        <div class="flex flex-col">
+                            <span id="profe-nav-brand" class="font-display font-bold text-slate-900 leading-tight text-base">Panel de Eloy</span>
+                            <span class="text-[11px] font-medium text-slate-500 leading-tight">Administración</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            En vivo
+                        </span>
+                        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shadow-sm">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Ver Web Pública</span>
+                            <span class="sm:hidden">Web</span>
+                        </a>
+                        <button type="button" onclick="logoutProfe()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition-all cursor-pointer" title="Bloquear panel">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Salir</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="py-8 sm:py-10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-2">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Acceso Privado
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Vista Profe (<span id="profe-panel-name">Eloy</span>)</h1>
+                </div>
+
+                <!-- Pestañas -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 mb-6">
+                    <button id="tab-btn-classes" onclick="switchProfeTab('classes')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i> Mis Clases
+                        <span id="tab-classes-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 text-white font-bold">0</span>
+                    </button>
+                    <button id="tab-btn-schedule" onclick="switchProfeTab('schedule')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                        <i data-lucide="clock" class="w-4 h-4"></i> Horarios y Calendario
+                    </button>
+                    <button id="tab-btn-profile" onclick="switchProfeTab('profile')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                        <i data-lucide="user-cog" class="w-4 h-4"></i> Mi Perfil y Meet
+                    </button>
+                </div>
+
+                <!-- PESTAÑA 1: MIS CLASES -->
+                <div id="profe-tab-classes" class="space-y-6 fade-in">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Clases agendadas</span>
+                            <p id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <span class="text-xs font-semibold text-emerald-600 uppercase">Abonadas</span>
+                            <p id="stat-paid" class="text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <span class="text-xs font-semibold text-amber-600 uppercase">Pendientes</span>
+                            <p id="stat-pending" class="text-3xl font-extrabold text-amber-500 mt-1">0</p>
+                        </div>
+                    </div>
+
+                    <div id="profe-bookings-list" class="space-y-4"></div>
+                </div>
+
+                <!-- PESTAÑA 2: HORARIOS Y CALENDARIO -->
+                <div id="profe-tab-schedule" class="hidden space-y-8 fade-in">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900">Disponibilidad Semanal</h2>
+                            <p class="text-sm text-slate-500">Activá o desactivá días y agregá o quitá franjas horarias. Se refleja automáticamente en el turnero.</p>
+                        </div>
+                        <div id="weekly-schedule-editor" class="space-y-4"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900">Bloquear fechas específicas</h2>
+                            <p class="text-sm text-slate-500">Bloqueá feriados o días en los que no puedas dar clases.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="date" id="block-date-input" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" onclick="addBlockedDate()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700 transition-colors cursor-pointer">
+                                <i data-lucide="calendar-off" class="w-4 h-4"></i> Bloquear fecha
+                            </button>
+                        </div>
+                        <div id="blocked-dates-list" class="flex flex-wrap gap-2 pt-2"></div>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3: MI PERFIL Y MEET -->
+                <div id="profe-tab-profile" class="hidden space-y-6 fade-in">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                        <!-- Foto de Perfil -->
+                        <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-slate-200">
+                            <div id="profe-photo-preview" class="w-28 h-28 rounded-full bg-indigo-600 border-4 border-indigo-50 overflow-hidden flex items-center justify-center text-white shrink-0 shadow-sm"></div>
+                            <div class="space-y-3 text-center sm:text-left">
+                                <div>
+                                    <h3 class="text-base font-extrabold text-slate-900">Foto de perfil</h3>
+                                    <p class="text-xs text-slate-500">Se muestra en la barra superior y en la sección "Sobre mí" de tu web.</p>
+                                </div>
+                                <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                                    <label for="profe-photo-input" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition-colors cursor-pointer">
+                                        <i data-lucide="camera" class="w-4 h-4"></i> Subir foto
+                                        <input type="file" id="profe-photo-input" accept="image/*" class="hidden" onchange="handleProfePhotoUpload(this)">
+                                    </label>
+                                    <button type="button" onclick="removeProfePhoto()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition-colors cursor-pointer">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Quitar foto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nombre, WhatsApp y PIN -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <div>
+                                <label for="profile-name-input" class="block text-sm font-bold text-slate-900 mb-1.5">Tu nombre</label>
+                                <input type="text" id="profile-name-input" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label for="profile-whatsapp-input" class="block text-sm font-bold text-slate-900 mb-1.5">Tu WhatsApp (código país)</label>
+                                <input type="text" id="profile-whatsapp-input" placeholder="Ej: 5491155443322" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label for="profile-pin-input" class="block text-sm font-bold text-slate-900 mb-1.5">PIN de acceso al panel</label>
+                                <input type="text" id="profile-pin-input" maxlength="8" placeholder="Ej: 1234" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <!-- Biografía -->
+                        <div>
+                            <label for="profile-bio-input" class="block text-sm font-bold text-slate-900 mb-1.5">Biografía (sección "Sobre mí")</label>
+                            <textarea id="profile-bio-input" rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <!-- Link Google Meet -->
+                        <div class="space-y-2">
+                            <label for="profile-meet-input" class="block text-sm font-bold text-slate-900">Link por defecto de Google Meet</label>
+                            <p class="text-xs text-slate-500">Por defecto usa <code class="bg-slate-100 px-1.5 py-0.5 rounded">https://meet.google.com/new</code> o pegá tu sala fija de Google Meet.</p>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="url" id="profile-meet-input" placeholder="https://meet.google.com/new" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <button type="button" onclick="testMeetLink()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 font-bold text-sm hover:bg-indigo-100 transition-colors cursor-pointer">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i> Probar Meet
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button type="button" onclick="saveProfileSettings()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-sm transition-colors cursor-pointer">
+                                <i data-lucide="save" class="w-4 h-4"></i> Guardar cambios
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL VISOR DE ARCHIVOS (PDF / IMAGEN) -->
+    <div id="file-viewer-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border border-slate-200 space-y-4 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="file-text" class="w-5 h-5 text-indigo-600 shrink-0"></i>
+                    <span id="viewer-file-name" class="font-bold text-slate-900 text-sm truncate">Archivo</span>
+                </div>
+                <button onclick="closeFileViewer()" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="viewer-content" class="max-h-[65vh] overflow-auto flex items-center justify-center bg-slate-50 rounded-xl p-3 border border-slate-200"></div>
+            <div class="flex justify-end gap-2">
+                <a id="viewer-download-btn" href="#" download class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 transition-colors">
+                    <i data-lucide="download" class="w-4 h-4"></i> Descargar archivo
+                </a>
+                <button onclick="closeFileViewer()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 cursor-pointer">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">Guardado</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA JAVASCRIPT DEL PANEL DE PROFESOR    -->
+    <!-- ========================================== -->
+    <!-- LÓGICA JAVASCRIPT CON FIREBASE EN TIEMPO REAL -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // CONFIGURACIÓN DE FIREBASE
+        // Pegá acá las mismas credenciales de Firebase que en index.html al subirlo a Vercel.
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'clases-con-eloy';
+        const vercelFirebaseConfig = {
+            apiKey: "AIzaSyA_6xt1I4lYd0vJwKwbetCfY5IQ7q_01f0",
+            authDomain: "clases-de-apoyo-e29b3.firebaseapp.com",
+            projectId: "clases-de-apoyo-e29b3",
+            storageBucket: "clases-de-apoyo-e29b3.firebasestorage.app",
+            messagingSenderId: "807258450401",
+            appId: "1:807258450401:web:f670cdaed8266a7e1a4aa0"
+        };
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : vercelFirebaseConfig;
+
+        const defaultData = {
+            profile: {
+                name: 'Eloy',
+                bio: 'Acabo de pasar a 4° año del secundario y doy clases de apoyo de Matemática e Inglés para Primaria (4° a 7° grado) y Secundaria (1° a 3° año).\n\nComo terminé hace muy poco el ciclo básico, tengo todos los temas súper frescos. Enseño con paciencia, ejercicios prácticos y explicaciones claras para que puedas preguntar sin vergüenza hasta entender todo.',
+                whatsapp: '5491155443322',
+                meetLink: 'https://meet.google.com/new',
+                photoDataUrl: '',
+                pin: '1234'
+            },
+            weeklySchedule: {
+                1: { label: 'Lunes', enabled: true, slots: ['16:00', '17:30', '19:00'] },
+                2: { label: 'Martes', enabled: true, slots: ['16:00', '17:30', '19:00'] },
+                3: { label: 'Miércoles', enabled: true, slots: ['17:30', '19:00'] },
+                4: { label: 'Jueves', enabled: true, slots: ['16:00', '17:30', '19:00'] },
+                5: { label: 'Viernes', enabled: true, slots: ['16:00', '17:30'] },
+                6: { label: 'Sábado', enabled: true, slots: ['10:00', '11:30'] },
+                0: { label: 'Domingo', enabled: false, slots: [] }
+            },
+            blockedDates: [],
+            bookings: []
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isUnlocked = false;
+        let appData = JSON.parse(JSON.stringify(defaultData));
+        let currentProfeTab = 'classes';
+
+        function formatDateLabel(iso) {
+            const [y, m, d] = iso.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            return `${days[dateObj.getDay()]} ${d} ${months[dateObj.getMonth()]}`;
+        }
+
+        function limpiar(v, k) {
+    if (typeof v === 'string') {
+        if (k === 'meetLink' && !v.startsWith('https://')) return '';
+        if (k === 'dataUrl' && !/^data:(image\/|application\/pdf)/.test(v)) return '';
+        return v.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    }
+    if (v && typeof v === 'object') for (const x in v) v[x] = limpiar(v[x], x);
+    return v;
+}
+
+        async function initFirebase() {
+            lucide.createIcons();
+
+            if (!firebaseConfig || firebaseConfig.apiKey === 'TU_API_KEY') {
+                const badge = document.getElementById('sync-badge');
+                if (badge) badge.textContent = 'Sin Firebase';
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+
+                startRealtimeListeners();
+            } catch (error) {
+                console.error('Error conectando con Firebase:', error);
+                showToast('Error al conectar con la base de datos.');
+            }
+        }
+
+        function startRealtimeListeners() {
+            if (!db) return;
+
+            // Escuchar configuración en tiempo real
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+            onSnapshot(settingsRef, (snap) => {
+                if (snap.exists()) {
+                    const remote = snap.data();
+                    appData.profile = { ...defaultData.profile, ...(remote.profile || {}) };
+                    appData.weeklySchedule = remote.weeklySchedule || defaultData.weeklySchedule;
+                    appData.blockedDates = remote.blockedDates || [];
+                    if (isUnlocked) {
+                        updateHeaderBranding();
+                        if (currentProfeTab === 'schedule') renderScheduleEditor();
+                        if (currentProfeTab === 'profile') renderProfileEditor();
+                    }
+                }
+            }, (error) => {
+                console.error('Error leyendo configuración:', error); showToast('No se pudo leer configuración. Revisá las reglas de Firestore.');
+            });
+
+            // Escuchar reservas en tiempo real
+            const bookingsRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+            onSnapshot(bookingsRef, (snapshot) => {
+                appData.bookings = snapshot.docs
+                    .map(d => ({ ...limpiar(d.data()), id: d.id.replace(/[^\w-]/g, '') }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                if (isUnlocked && currentProfeTab === 'classes') {
+                    renderProfeClasses();
+                } else {
+                    const countEl = document.getElementById('tab-classes-count');
+                    if (countEl) countEl.textContent = appData.bookings.length;
+                }
+            }, (error) => {
+                console.error('Error leyendo reservas:', error); showToast('No se pudo leer reservas. Revisá las reglas de Firestore.');
+            });
+        }
+
+        async function saveSettingsToCloud() {
+            if (!db) {
+                showToast('Guardado solo en esta sesión (configurá Firebase para guardar en la nube).');
+                return;
+            }
+            try {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+                await setDoc(settingsRef, {
+                    profile: appData.profile,
+                    weeklySchedule: appData.weeklySchedule,
+                    blockedDates: appData.blockedDates
+                }, { merge: true });
+            } catch (error) {
+                console.error('Error guardando configuración:', error);
+                showToast('Error al guardar en la nube. Verificá el tamaño de la foto.');
+            }
+        }
+
+        // ------------------------------------------
+        // ACCESO CON PIN
+        // ------------------------------------------
+        function handlePinLogin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('pin-input').value.trim();
+            const validPin = appData.profile.pin || '1234';
+            if (entered === validPin) {
+                isUnlocked = true;
+                document.getElementById('pin-error').classList.add('hidden');
+                showDashboard();
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutProfe() {
+            isUnlocked = false;
+            document.getElementById('pin-input').value = '';
+            document.getElementById('dashboard-wrapper').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function showDashboard() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-wrapper').classList.remove('hidden');
+            updateHeaderBranding();
+            switchProfeTab(currentProfeTab);
+        }
+
+        function updateHeaderBranding() {
+            const name = appData.profile.name || 'Eloy';
+            const initial = name.charAt(0).toUpperCase();
+            document.getElementById('profe-nav-brand').textContent = `Panel de ${name}`;
+            document.getElementById('profe-panel-name').textContent = name;
+
+            const avatar = document.getElementById('profe-nav-avatar');
+            if (appData.profile.photoDataUrl) {
+                avatar.innerHTML = `<img src="${appData.profile.photoDataUrl}" alt="Foto de ${name}" class="w-full h-full object-cover">`;
+            } else {
+                avatar.innerHTML = `<span class="select-none">${initial}</span>`;
+            }
+        }
+
+        function switchProfeTab(tab) {
+            currentProfeTab = tab;
+            ['classes', 'schedule', 'profile'].forEach(t => {
+                document.getElementById(`profe-tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+
+            document.getElementById(`profe-tab-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tab}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+            if (tab === 'classes') renderProfeClasses();
+            if (tab === 'schedule') renderScheduleEditor();
+            if (tab === 'profile') renderProfileEditor();
+            lucide.createIcons();
+        }
+
+        // ------------------------------------------
+        // PESTAÑA 1: MIS CLASES
+        // ------------------------------------------
+        function renderProfeClasses() {
+            const list = document.getElementById('profe-bookings-list');
+            list.innerHTML = '';
+
+            const total = appData.bookings.length;
+            const paid = appData.bookings.filter(b => b.paid).length;
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-paid').textContent = paid;
+            document.getElementById('stat-pending').textContent = total - paid;
+            document.getElementById('tab-classes-count').textContent = total;
+
+            if (total === 0) {
+                list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">Todavía no tenés clases agendadas. Cuando un alumno reserve desde la web pública, aparecerá acá al instante.</div>`;
+                return;
+            }
+
+            appData.bookings.forEach(cls => {
+                const levelText = cls.level === 'Primaria' && cls.primaryGrade
+                    ? `Primaria (${cls.primaryGrade})`
+                    : cls.level;
+                const dateText = cls.dateLabel || formatDateLabel(cls.dateISO);
+                const isPdf = cls.file && (cls.file.type === 'application/pdf' || cls.file.name.toLowerCase().endsWith('.pdf'));
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4';
+                card.innerHTML = `
+                    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                        <div class="space-y-2 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${cls.subject === 'Matemática' ? 'bg-indigo-50 text-indigo-700' : 'bg-emerald-50 text-emerald-700'}">
+                                    ${cls.subject} • ${levelText}
+                                </span>
+                                <span class="text-xs font-semibold text-slate-600 flex items-center gap-1">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-500"></i> ${dateText} • ${cls.time} hs
+                                </span>
+                                <span class="text-xs text-slate-400">• ${cls.goal}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">
+                                ${cls.studentName} <span class="text-xs font-medium text-slate-500">(${cls.booker} • WA: ${cls.whatsapp})</span>
+                            </h3>
+                            <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <strong>Tema:</strong> ${cls.topic}
+                            </p>
+                            ${cls.file ? `
+                                <div class="flex flex-wrap items-center gap-2 pt-1">
+                                    <button type="button" onclick="openFileViewer('${cls.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border ${isPdf ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100' : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'} transition-colors cursor-pointer">
+                                        <i data-lucide="${isPdf ? 'file-text' : 'image'}" class="w-3.5 h-3.5"></i>
+                                        Ver / Descargar: ${cls.file.name}
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="flex flex-wrap lg:flex-col items-center lg:items-end gap-2.5 shrink-0">
+                            <button type="button" onclick="togglePaymentStatus('${cls.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                                cls.paid
+                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                                    : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
+                            }">
+                                <span class="w-2 h-2 rounded-full ${cls.paid ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+                                ${cls.paid ? 'Abonada' : 'Pendiente'}
+                            </button>
+
+                            <a href="${cls.meetLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 shadow-sm transition-all">
+                                <i data-lucide="video" class="w-4 h-4"></i> Abrir Meet
+                            </a>
+
+                            <button type="button" onclick="deleteBooking('${cls.id}')" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Eliminar clase
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-500 shrink-0">Link Meet de esta clase:</span>
+                        <input type="url" id="class-meet-${cls.id}" value="${cls.meetLink}" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="button" onclick="updateClassMeetLink('${cls.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+                            Guardar link
+                        </button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        async function togglePaymentStatus(id) {
+            const cls = appData.bookings.find(b => b.id === id);
+            if (!cls) return;
+            const nextPaid = !cls.paid;
+            cls.paid = nextPaid;
+
+            if (db) {
+                try {
+                    const bookingRef = doc(db, 'artifacts', appId, 'public', 'data', 'bookings', id);
+                    await updateDoc(bookingRef, { paid: nextPaid });
+                } catch (e) {
+                    console.error(e);
+                }
+            } else {
+                renderProfeClasses();
+            }
+            showToast(nextPaid ? 'Marcada como Abonada' : 'Marcada como Pendiente');
+        }
+
+        async function updateClassMeetLink(id) {
+            const cls = appData.bookings.find(b => b.id === id);
+            const input = document.getElementById(`class-meet-${id}`);
+            if (!cls || !input || !input.value.trim()) return;
+            const newLink = input.value.trim();
+            cls.meetLink = newLink;
+
+            if (db) {
+                try {
+                    const bookingRef = doc(db, 'artifacts', appId, 'public', 'data', 'bookings', id);
+                    await updateDoc(bookingRef, { meetLink: newLink });
+                } catch (e) {
+                    console.error(e);
+                }
+            } else {
+                renderProfeClasses();
+            }
+            showToast('Link de Meet actualizado');
+        }
+
+        async function deleteBooking(id) {
+            if (db) {
+                try {
+                    const bookingRef = doc(db, 'artifacts', appId, 'public', 'data', 'bookings', id);
+                    await deleteDoc(bookingRef);
+                } catch (e) {
+                    console.error(e);
+                }
+            } else {
+                appData.bookings = appData.bookings.filter(b => b.id !== id);
+                renderProfeClasses();
+            }
+            showToast('Clase eliminada y horario liberado');
+        }
+
+        function openFileViewer(bookingId) {
+            const cls = appData.bookings.find(b => b.id === bookingId);
+            if (!cls || !cls.file) return;
+
+            document.getElementById('viewer-file-name').textContent = cls.file.name;
+            const dlBtn = document.getElementById('viewer-download-btn');
+            dlBtn.href = cls.file.dataUrl;
+            dlBtn.download = cls.file.name;
+
+            const content = document.getElementById('viewer-content');
+            const isPdf = cls.file.type === 'application/pdf' || cls.file.name.toLowerCase().endsWith('.pdf');
+
+            content.innerHTML = isPdf
+                ? `<iframe src="${cls.file.dataUrl}" class="w-full h-[55vh] rounded-lg border-0 bg-white"></iframe>`
+                : `<img src="${cls.file.dataUrl}" alt="${cls.file.name}" class="max-h-[55vh] rounded-lg object-contain">`;
+
+            document.getElementById('file-viewer-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeFileViewer() {
+            document.getElementById('file-viewer-modal').classList.add('hidden');
+        }
+
+        // ------------------------------------------
+        // PESTAÑA 2: HORARIOS Y CALENDARIO
+        // ------------------------------------------
+        function renderScheduleEditor() {
+            const container = document.getElementById('weekly-schedule-editor');
+            container.innerHTML = '';
+
+            [1, 2, 3, 4, 5, 6, 0].forEach(dow => {
+                const day = appData.weeklySchedule[dow];
+                const row = document.createElement('div');
+                row.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
+                row.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" ${day.enabled ? 'checked' : ''} onchange="toggleDayEnabled(${dow}, this.checked)" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer">
+                            <span class="font-bold text-slate-900 text-sm">${day.label}</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${day.enabled ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-500'}">
+                                ${day.enabled ? 'Activo' : 'Desactivado'}
+                            </span>
+                        </label>
+
+                        ${day.enabled ? `
+                            <div class="flex items-center gap-2">
+                                <input type="time" id="add-time-${dow}" value="18:00" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                                <button type="button" onclick="addTimeSlot(${dow})" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 cursor-pointer">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Agregar
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    ${day.enabled ? `
+                        <div class="flex flex-wrap gap-2">
+                            ${day.slots.length === 0 ? `<span class="text-xs text-slate-400">Sin horarios cargados</span>` : ''}
+                            ${day.slots.map(t => `
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">
+                                    ${t} hs
+                                    <button type="button" onclick="removeTimeSlot(${dow}, '${t}')" class="text-slate-400 hover:text-rose-600 cursor-pointer" title="Eliminar horario">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </span>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(row);
+            });
+
+            renderBlockedDatesList();
+            lucide.createIcons();
+        }
+
+        async function toggleDayEnabled(dow, enabled) {
+            appData.weeklySchedule[dow].enabled = enabled;
+            renderScheduleEditor();
+            await saveSettingsToCloud();
+            showToast('Disponibilidad actualizada en tiempo real');
+        }
+
+        async function addTimeSlot(dow) {
+            const val = document.getElementById(`add-time-${dow}`).value;
+            if (!val) return;
+            const slots = appData.weeklySchedule[dow].slots;
+            if (!slots.includes(val)) {
+                slots.push(val);
+                slots.sort();
+                renderScheduleEditor();
+                await saveSettingsToCloud();
+                showToast(`Horario ${val} hs agregado`);
+            }
+        }
+
+        async function removeTimeSlot(dow, time) {
+            appData.weeklySchedule[dow].slots = appData.weeklySchedule[dow].slots.filter(t => t !== time);
+            renderScheduleEditor();
+            await saveSettingsToCloud();
+            showToast(`Horario ${time} hs eliminado`);
+        }
+
+        async function addBlockedDate() {
+            const input = document.getElementById('block-date-input');
+            const val = input.value;
+            if (!val) return;
+            if (!appData.blockedDates.includes(val)) {
+                appData.blockedDates.push(val);
+                appData.blockedDates.sort();
+                renderBlockedDatesList();
+                await saveSettingsToCloud();
+                showToast(`Fecha ${formatDateLabel(val)} bloqueada`);
+            }
+            input.value = '';
+        }
+
+        async function removeBlockedDate(iso) {
+            appData.blockedDates = appData.blockedDates.filter(d => d !== iso);
+            renderBlockedDatesList();
+            await saveSettingsToCloud();
+            showToast('Fecha desbloqueada');
+        }
+
+        function renderBlockedDatesList() {
+            const container = document.getElementById('blocked-dates-list');
+            if (appData.blockedDates.length === 0) {
+                container.innerHTML = `<span class="text-xs text-slate-400">No hay fechas bloqueadas.</span>`;
+                return;
+            }
+            container.innerHTML = appData.blockedDates.map(iso => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                    <i data-lucide="calendar-x" class="w-3.5 h-3.5"></i>
+                    ${formatDateLabel(iso)} (${iso})
+                    <button type="button" onclick="removeBlockedDate('${iso}')" class="ml-1 hover:text-rose-900 cursor-pointer" title="Desbloquear">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </span>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ------------------------------------------
+        // PESTAÑA 3: MI PERFIL Y MEET
+        // ------------------------------------------
+        function renderProfileEditor() {
+            const name = appData.profile.name || 'Eloy';
+            document.getElementById('profile-name-input').value = name;
+            document.getElementById('profile-whatsapp-input').value = appData.profile.whatsapp || '';
+            document.getElementById('profile-pin-input').value = appData.profile.pin || '1234';
+            document.getElementById('profile-bio-input').value = appData.profile.bio || defaultData.profile.bio;
+            document.getElementById('profile-meet-input').value = appData.profile.meetLink || 'https://meet.google.com/new';
+
+            const preview = document.getElementById('profe-photo-preview');
+            if (appData.profile.photoDataUrl) {
+                preview.innerHTML = `<img src="${appData.profile.photoDataUrl}" alt="Foto de ${name}" class="w-full h-full object-cover">`;
+            } else {
+                preview.innerHTML = `<span class="font-display font-extrabold text-4xl select-none">${name.charAt(0).toUpperCase()}</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        function handleProfePhotoUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (file.size > 500 * 1024) {
+                showToast('La foto supera los 500 KB. Elegí una imagen más liviana.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                appData.profile.photoDataUrl = e.target.result;
+                renderProfileEditor();
+                updateHeaderBranding();
+                await saveSettingsToCloud();
+                showToast('¡Foto de perfil actualizada en la nube!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function removeProfePhoto() {
+            appData.profile.photoDataUrl = '';
+            document.getElementById('profe-photo-input').value = '';
+            renderProfileEditor();
+            updateHeaderBranding();
+            await saveSettingsToCloud();
+            showToast('Foto de perfil eliminada');
+        }
+
+        function testMeetLink() {
+            const url = document.getElementById('profile-meet-input').value.trim() || 'https://meet.google.com/new';
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        async function saveProfileSettings() {
+            appData.profile.name = document.getElementById('profile-name-input').value.trim() || 'Eloy';
+            appData.profile.whatsapp = document.getElementById('profile-whatsapp-input').value.trim();
+            appData.profile.pin = document.getElementById('profile-pin-input').value.trim() || '1234';
+            appData.profile.bio = document.getElementById('profile-bio-input').value.trim() || defaultData.profile.bio;
+            appData.profile.meetLink = document.getElementById('profile-meet-input').value.trim() || 'https://meet.google.com/new';
+
+            renderProfileEditor();
+            updateHeaderBranding();
+            await saveSettingsToCloud();
+            showToast('Perfil, PIN y link de Google Meet guardados en tiempo real');
+        }
+
+        // ------------------------------------------
+        // UTILIDADES Y ARRANQUE
+        // ------------------------------------------
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        // Exponer funciones al ámbito global para los eventos inline del HTML
+        Object.assign(window, {
+            handlePinLogin,
+            logoutProfe,
+            switchProfeTab,
+            togglePaymentStatus,
+            updateClassMeetLink,
+            deleteBooking,
+            openFileViewer,
+            closeFileViewer,
+            toggleDayEnabled,
+            addTimeSlot,
+            removeTimeSlot,
+            addBlockedDate,
+            removeBlockedDate,
+            handleProfePhotoUpload,
+            removeProfePhoto,
+            testMeetLink,
+            saveProfileSettings
+        });
+
+        window.addEventListener('load', initFirebase);
+    </script>
+</body>
+</html>
