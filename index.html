@@ -269,7 +269,7 @@
     </div>
   </section>
 
-  <!-- Preguntas Frecuentes (sin mención a Meet) -->
+  <!-- Preguntas Frecuentes -->
   <section id="faq" class="py-14 px-4 max-w-3xl mx-auto">
     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-8">Preguntas frecuentes</h2>
     <div class="space-y-3">
@@ -297,7 +297,7 @@
     </div>
   </section>
 
-  <!-- Sobre mí (al final) -->
+  <!-- Sobre mí -->
   <section id="sobre-mi" class="py-16 px-4 bg-white border-t border-slate-200">
     <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-7">
       <div id="aboutAvatar" class="w-28 h-28 rounded-3xl bg-indigo-600 text-white text-4xl font-extrabold flex items-center justify-center shrink-0 overflow-hidden shadow-md">
@@ -317,10 +317,9 @@
     © <span id="yearNow"></span> Clases con Eloy — Matemática e Inglés Online
   </footer>
 
-  <!-- Firebase & Lógica -->
+  <!-- Firebase & Lógica (sin Authentication) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, collection, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -334,7 +333,6 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
 
     const BASE_PATH = "artifacts/clases-con-eloy/public/data";
@@ -343,7 +341,6 @@
 
     document.getElementById("yearNow").textContent = new Date().getFullYear();
 
-    // Estado por defecto
     let appSettings = {
       bio: "Acabo de pasar a 4° año de la secundaria y me apasionan Matemática e Inglés. Como tengo los temas de primaria y del ciclo básico totalmente frescos, explico con paciencia, ejemplos claros y sin la presión de un aula tradicional.",
       photo: "",
@@ -374,22 +371,19 @@
       fileName: ""
     };
 
-    // Iniciar sesión anónima y escuchar cambios en tiempo real
-    signInAnonymously(auth).then(() => {
-      onSnapshot(settingsRef, (snap) => {
-        if (snap.exists()) {
-          appSettings = { ...appSettings, ...snap.data() };
-          renderProfile();
-          renderDates();
-          if (bookingState.date) renderSlots(bookingState.date);
-        }
-      });
-
-      onSnapshot(bookingsCol, (snap) => {
-        existingBookings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    onSnapshot(settingsRef, (snap) => {
+      if (snap.exists()) {
+        appSettings = { ...appSettings, ...snap.data() };
+        renderProfile();
+        renderDates();
         if (bookingState.date) renderSlots(bookingState.date);
-      });
-    }).catch(err => console.error("Error Auth:", err));
+      }
+    }, (err) => console.error("Error leyendo configuración:", err));
+
+    onSnapshot(bookingsCol, (snap) => {
+      existingBookings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (bookingState.date) renderSlots(bookingState.date);
+    }, (err) => console.error("Error leyendo reservas:", err));
 
     function renderProfile() {
       document.getElementById("aboutBio").textContent = appSettings.bio || "";
@@ -404,7 +398,6 @@
       }
     }
 
-    // Selección paso 1
     window.quickSelectSubject = (subj) => {
       window.selectSubject(subj);
       document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
@@ -453,7 +446,6 @@
       });
     };
 
-    // Navegación pasos
     window.goToStep = (step) => {
       if (step === 2) {
         if (!bookingState.subject) return alert("Elegí una materia.");
@@ -472,7 +464,6 @@
       document.getElementById("progressBar").style.width = `${step * 33.3}%`;
     };
 
-    // Calendario próximos 14 días
     function renderDates() {
       const grid = document.getElementById("datesGrid");
       grid.innerHTML = "";
@@ -549,7 +540,6 @@
       });
     }
 
-    // Lectura de archivo PDF o imagen
     document.getElementById("fileInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       const hint = document.getElementById("fileHint");
@@ -573,7 +563,6 @@
       reader.readAsDataURL(file);
     });
 
-    // Confirmar y guardar en Firestore
     window.submitBooking = async () => {
       const name = document.getElementById("studentName").value.trim();
       const phone = document.getElementById("studentPhone").value.trim();
@@ -607,7 +596,6 @@
           createdAt: serverTimestamp()
         });
 
-        // Mostrar confirmación
         document.getElementById("step3").classList.add("hidden");
         document.getElementById("stepSuccess").classList.remove("hidden");
         document.getElementById("stepBadge").textContent = "¡Listo!";
@@ -628,7 +616,7 @@
         document.getElementById("waResultLink").href = `https://wa.me/${cleanWa}?text=${waText}`;
       } catch (err) {
         console.error(err);
-        alert("Hubo un error al guardar la reserva. Verificá tu conexión e intentá de nuevo.");
+        alert("Hubo un error al guardar la reserva. Verificá que las reglas de Firestore tengan 'allow read, write: if true;' publicadas.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Confirmar reserva ✓";
