@@ -61,6 +61,7 @@
                 <!-- Links Desktop -->
                 <nav id="public-nav-links" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
                     <a href="#materias" class="hover:text-indigo-600 transition-colors">Materias</a>
+                    <a href="#precios" class="hover:text-indigo-600 transition-colors">Precios</a>
                     <a href="#reservar" class="hover:text-indigo-600 transition-colors font-semibold text-indigo-600">Reservar</a>
                     <a href="#preguntas" class="hover:text-indigo-600 transition-colors">Preguntas</a>
                     <a href="#sobre-mi" class="hover:text-indigo-600 transition-colors">Sobre mí</a>
@@ -83,6 +84,7 @@
         <!-- Menú Desplegable Mobile -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-lg">
             <a href="#materias" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Materias</a>
+            <a href="#precios" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Precios</a>
             <a href="#reservar" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-600 hover:bg-indigo-50">Reservar</a>
             <a href="#preguntas" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Preguntas</a>
             <a href="#sobre-mi" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Sobre mí</a>
@@ -194,8 +196,32 @@
                     <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center space-y-2.5">
                         <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-display font-extrabold text-sm flex items-center justify-center mx-auto">3</div>
                         <h3 class="font-bold text-slate-900 text-base">Te conectás a Google Meet</h3>
-                        <p class="text-sm text-slate-600">Recibís el link de la videollamada al instante y nos conectamos el día acordado.</p>
+                        <p class="text-sm text-slate-600">Cuando recibo el comprobante te envío el link de la videollamada.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRECIOS Y MODALIDAD -->
+        <section id="precios" class="py-16 scroll-mt-16">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-extrabold text-slate-900">Precios y modalidad</h2>
+                    <p class="mt-3 text-slate-600">Valor por hora</p>
+                    <p id="price-value" class="text-4xl font-extrabold text-indigo-600"></p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-bold text-slate-900">Reserva de turno</h3>
+                    <p id="price-booking" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words"></p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-bold text-slate-900">Política de cancelación</h3>
+                    <p id="price-cancel" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words"></p>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl p-6 border border-emerald-200 text-center space-y-3">
+                    <p class="text-sm text-slate-700">Para confirmar el turno, este es mi alias de Mercado Pago:</p>
+                    <p id="price-alias" class="text-xl font-extrabold text-emerald-700 break-all"></p>
+                    <button type="button" onclick="copyTextToClipboard(appAlias(), 'Alias copiado')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 cursor-pointer">Copiar alias</button>
                 </div>
             </div>
         </section>
@@ -290,8 +316,8 @@
                                 <button type="button" onclick="selectOption('goal', 'Hacer tarea / TP', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all cursor-pointer">
                                     <i data-lucide="book-open" class="w-4 h-4 text-slate-400 shrink-0"></i> Hacer tarea / TP
                                 </button>
-                                <button type="button" onclick="selectOption('goal', 'Entender un tema desde cero', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all cursor-pointer">
-                                    <i data-lucide="lightbulb" class="w-4 h-4 text-slate-400 shrink-0"></i> Entender desde cero
+                                <button type="button" onclick="selectOption('goal', 'Repaso de un tema', this)" class="option-goal flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all cursor-pointer">
+                                    <i data-lucide="lightbulb" class="w-4 h-4 text-slate-400 shrink-0"></i> Repaso de un tema
                                 </button>
                             </div>
                         </div>
@@ -311,7 +337,7 @@
                                 <label class="block text-sm font-bold text-slate-900">Elegí el día</label>
                                 <span class="text-xs text-slate-500">Próximos días</span>
                             </div>
-                            <div id="days-container" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                            <div id="days-container" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
                         </div>
 
                         <div>
@@ -374,7 +400,7 @@
                                     <i data-lucide="file-up" class="w-5 h-5"></i>
                                 </div>
                                 <span class="text-sm font-semibold text-slate-700">Tocá para subir un PDF o foto</span>
-                                <span class="text-xs text-slate-500">Formatos: .PDF, JPG, PNG (máx. 650 KB)</span>
+                                <span class="text-xs text-slate-500">Formatos: PDF, JPG, PNG (máx. 650 KB)</span>
                                 <input type="file" id="input-file" accept=".pdf,image/*" class="hidden" onchange="handleFileSelect(this)">
                             </label>
 
@@ -390,6 +416,26 @@
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 </button>
                             </div>
+                        </div>
+
+                        <!-- Defensa anti-bots: honeypot oculto + captcha -->
+                        <div class="hidden" aria-hidden="true">
+                            <label for="bot-honeypot">Sitio web</label>
+                            <input type="text" id="bot-honeypot" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <label for="captcha-answer" class="text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                <span>Verificación rápida: escribí el código que ves *</span>
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <canvas id="captcha-canvas" width="180" height="64" class="rounded-xl border border-slate-300 bg-slate-100" role="img" aria-label="Código de verificación"></canvas>
+                                <button type="button" onclick="refreshCaptcha()" class="p-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer" title="Cambiar código" aria-label="Cambiar código">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <input type="text" id="captcha-answer" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="Código" class="w-full sm:w-28 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
 
                         <p id="step3-error" class="hidden text-xs font-semibold text-rose-600 flex items-center gap-1">
@@ -413,8 +459,8 @@
                             <i data-lucide="check-circle-2" class="w-9 h-9"></i>
                         </div>
                         <div>
-                            <h3 class="text-2xl font-extrabold text-slate-900">¡Clase reservada con éxito!</h3>
-                            <p class="text-sm text-slate-600 mt-1">Ya quedó agendada con <span id="conf-profe-name">Eloy</span>.</p>
+                            <h3 class="text-2xl font-extrabold text-slate-900">¡Reserva registrada!</h3>
+                            <p class="text-sm text-slate-600 mt-1">Falta el pago para confirmarla con <span id="conf-profe-name">Eloy</span>.</p>
                         </div>
 
                         <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 text-left space-y-3 text-sm">
@@ -435,24 +481,15 @@
                                 <span id="conf-file-name" class="font-semibold text-emerald-700 text-right truncate max-w-[200px]"></span>
                             </div>
                             <div class="pt-1 space-y-2">
-                                <span class="text-slate-500 block">Link de Google Meet:</span>
-                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                                    <a id="conf-meet-btn" href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm hover:bg-indigo-700 transition-colors">
-                                        <i data-lucide="video" class="w-4 h-4"></i>
-                                        Abrir Google Meet
-                                    </a>
-                                    <button type="button" onclick="copyTextToClipboard(bookingState.meetLink, 'Link de Google Meet copiado')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-100 transition-colors cursor-pointer">
-                                        <i data-lucide="copy" class="w-4 h-4"></i>
-                                        Copiar link
-                                    </button>
-                                </div>
+                                <p class="text-slate-600">Para confirmar el turno, pagá <strong id="conf-price"></strong> al alias <strong id="conf-alias" class="break-all"></strong> y enviá el comprobante por WhatsApp. Cuando lo reciba, te mando el link de la videollamada.</p>
+                                <button type="button" onclick="copyTextToClipboard(appAlias(), 'Alias copiado')" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-sm font-semibold cursor-pointer">Copiar alias</button>
                             </div>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-3 justify-center pt-1">
                             <button type="button" onclick="openWhatsAppModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 shadow-sm transition-all cursor-pointer">
                                 <i data-lucide="message-circle" class="w-4 h-4"></i>
-                                Enviar resumen por WhatsApp
+                                Enviar comprobante por WhatsApp
                             </button>
                             <button type="button" onclick="resetBooking()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all cursor-pointer">
                                 Reservar otra clase
@@ -470,7 +507,6 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Dudas comunes</span>
                     <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Preguntas frecuentes</h2>
                 </div>
-
                 <div class="space-y-3">
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
                         <button type="button" onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
@@ -478,10 +514,9 @@
                             <i id="faq-icon-1" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
                         </button>
                         <div id="faq-content-1" class="hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
-                            Las clases se abonan por transferencia bancaria o Mercado Pago (alias). Al confirmar el turno por WhatsApp te paso los datos para abonar la clase suelta o un pack mensual.
+                            Las clases se pagan por adelantado al alias de Mercado Pago que figura en <a href="#precios" class="underline text-indigo-600">Precios</a>.
                         </div>
                     </div>
-
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
                         <button type="button" onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
                             <span>¿Cómo hago si necesito reprogramar o cancelar?</span>
@@ -491,7 +526,6 @@
                             Podés reprogramar sin costo avisando por WhatsApp con al menos <strong>24 horas de anticipación</strong> para liberar ese horario para otro alumno.
                         </div>
                     </div>
-
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
                         <button type="button" onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
                             <span>¿Sirve para preparar pruebas o recuperatorios?</span>
@@ -501,7 +535,6 @@
                             ¡Sí! Podemos repasar los temas clave de la evaluación, resolver modelos de prueba y despejar las dudas puntuales antes del examen.
                         </div>
                     </div>
-
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
                         <button type="button" onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition-colors cursor-pointer">
                             <span>¿Cómo puedo enviar la tarea, guía o carpeta antes de la clase?</span>
@@ -525,7 +558,6 @@
                             <!-- Renderizado dinámicamente -->
                         </div>
                     </div>
-
                     <!-- Texto Sobre mí -->
                     <div class="space-y-3 text-center md:text-left">
                         <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Sobre mí</span>
@@ -579,8 +611,6 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- LÓGICA JAVASCRIPT Y LOCALSTORAGE           -->
-    <!-- ========================================== -->
     <!-- LÓGICA JAVASCRIPT CON FIREBASE EN TIEMPO REAL -->
     <!-- ========================================== -->
     <script type="module">
@@ -600,6 +630,7 @@
             messagingSenderId: "807258450401",
             appId: "1:807258450401:web:f670cdaed8266a7e1a4aa0"
         };
+
         const firebaseConfig = typeof __firebase_config !== 'undefined'
             ? JSON.parse(__firebase_config)
             : vercelFirebaseConfig;
@@ -610,7 +641,11 @@
                 bio: 'Acabo de pasar a 4° año del secundario y doy clases de apoyo de Matemática e Inglés para Primaria (4° a 7° grado) y Secundaria (1° a 3° año).\n\nComo terminé hace muy poco el ciclo básico, tengo todos los temas súper frescos. Enseño con paciencia, ejercicios prácticos y explicaciones claras para que puedas preguntar sin vergüenza hasta entender todo.',
                 whatsapp: '5491155443322',
                 meetLink: 'https://meet.google.com/new',
-                photoDataUrl: ''
+                photoDataUrl: '',
+                price: '$11.999',
+                bookingText: 'Las clases funcionan con pago por adelantado. Una vez recibido el comprobante, queda bloqueado tu horario y te envío el enlace de la videollamada.',
+                cancelText: 'Si necesitás reprogramar o cancelar una clase, podés hacerlo sin problema avisando con al menos 24 horas de anticipación (el pago queda a favor para el nuevo horario). En caso de avisar con menos de 24 horas o no conectarse, el pago de la reserva se pierde.',
+                alias: 'apoyo.clases.eloy'
             },
             weeklySchedule: {
                 1: { label: 'Lunes', enabled: true, slots: ['16:00', '17:30', '19:00'] },
@@ -630,6 +665,7 @@
         let currentUser = null;
         let appData = JSON.parse(JSON.stringify(defaultData));
         let generatedCalendarDays = [];
+        let expectedCaptcha = '';
 
         const bookingState = {
             subject: 'Matemática',
@@ -646,6 +682,46 @@
             file: null,
             meetLink: ''
         };
+
+        function refreshCaptcha() {
+            const letras = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+            const azar = (n) => Math.floor(Math.random() * n);
+            expectedCaptcha = Array.from({ length: 5 }, () => letras[azar(letras.length)]).join('');
+            const canvas = document.getElementById('captcha-canvas');
+            if (canvas) {
+                const x = canvas.getContext('2d');
+                const w = canvas.width, h = canvas.height;
+                const colores = ['#4f46e5', '#059669', '#be123c', '#0f172a', '#b45309'];
+                x.clearRect(0, 0, w, h);
+                x.fillStyle = '#f1f5f9';
+                x.fillRect(0, 0, w, h);
+                x.lineCap = 'round';
+                for (let i = 0; i < 6; i++) {
+                    x.strokeStyle = colores[azar(colores.length)];
+                    x.globalAlpha = 0.45;
+                    x.lineWidth = 1 + Math.random() * 2;
+                    x.beginPath();
+                    x.moveTo(Math.random() * w, Math.random() * h);
+                    x.quadraticCurveTo(Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h);
+                    x.stroke();
+                }
+                x.globalAlpha = 1;
+                x.font = 'bold 36px Inter, Arial, sans-serif';
+                x.textBaseline = 'middle';
+                expectedCaptcha.split('').forEach((letra, i) => {
+                    x.save();
+                    x.translate(20 + i * 31 + Math.random() * 4, h / 2 + (Math.random() - 0.5) * 12);
+                    x.rotate((Math.random() - 0.5) * 0.7);
+                    x.fillStyle = colores[azar(colores.length)];
+                    x.fillText(letra, -10, 0);
+                    x.restore();
+                });
+                x.fillStyle = 'rgba(15,23,42,.45)';
+                for (let i = 0; i < 60; i++) x.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
+            }
+            const campo = document.getElementById('captcha-answer');
+            if (campo) campo.value = '';
+        }
 
         function formatDateLabel(iso) {
             const [y, m, d] = iso.split('-').map(Number);
@@ -667,7 +743,6 @@
             try {
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
-
                 startRealtimeListeners();
             } catch (error) {
                 console.error('Error conectando con Firebase:', error);
@@ -692,7 +767,8 @@
                     }
                 }
             }, (error) => {
-                console.error('Error leyendo configuración:', error); showToast('No se pudo leer configuración. Revisá las reglas de Firestore.');
+                console.error('Error leyendo configuración:', error);
+                showToast('No se pudo leer configuración. Revisá las reglas de Firestore.');
             });
 
             // Escuchar reservas en tiempo real para bloquear horarios ya tomados
@@ -703,7 +779,8 @@
                     renderDynamicCalendar();
                 }
             }, (error) => {
-                console.error('Error leyendo reservas:', error); showToast('No se pudo leer reservas. Revisá las reglas de Firestore.');
+                console.error('Error leyendo reservas:', error);
+                showToast('No se pudo leer reservas. Revisá las reglas de Firestore.');
             });
         }
 
@@ -716,6 +793,19 @@
             document.getElementById('about-profe-bio').textContent = appData.profile.bio || defaultData.profile.bio;
             document.getElementById('footer-brand-name').textContent = `Clases con ${name} • Matemática & Inglés`;
             document.getElementById('conf-profe-name').textContent = name;
+
+            const p = appData.profile;
+            const textos = {
+                'price-value': p.price,
+                'price-booking': p.bookingText,
+                'price-cancel': p.cancelText,
+                'price-alias': p.alias,
+                'conf-price': p.price,
+                'conf-alias': p.alias
+            };
+            for (const [id, texto] of Object.entries(textos)) {
+                document.getElementById(id).textContent = texto;
+            }
 
             const navAvatar = document.getElementById('nav-avatar-wrapper');
             const photoWrapper = document.getElementById('about-photo-wrapper');
@@ -747,9 +837,7 @@
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        // ------------------------------------------
         // TURNERO: PASO 1
-        // ------------------------------------------
         function selectOption(field, value, btnElement) {
             bookingState[field] = value;
             document.querySelectorAll(`.option-${field}`).forEach(btn => {
@@ -806,7 +894,6 @@
             document.getElementById('booking-step-3').classList.add('hidden');
             document.getElementById('booking-confirmation').classList.add('hidden');
             document.getElementById('booking-progress-bar').classList.remove('hidden');
-
             document.getElementById(`booking-step-${step}`).classList.remove('hidden');
             document.getElementById('progress-fill').style.width = `${(step / 3) * 100}%`;
 
@@ -816,6 +903,7 @@
 
             if (step === 2) renderDynamicCalendar();
             if (step === 3) {
+                refreshCaptcha();
                 const levelDisplay = bookingState.level === 'Primaria'
                     ? `Primaria (${bookingState.primaryGrade})`
                     : bookingState.level;
@@ -824,34 +912,43 @@
                     <span class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200">${levelDisplay}</span>
                     <span class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200">${bookingState.dateLabel} • ${bookingState.time} hs</span>
                 `;
+                lucide.createIcons();
             }
-            lucide.createIcons();
         }
 
-        // ------------------------------------------
         // TURNERO: PASO 2 (CALENDARIO DINÁMICO)
-        // ------------------------------------------
+        // Mínimo 24 horas de anticipación y máximo 7 días
+        function enPlazo(iso, hora) {
+            const turno = new Date(`${iso}T${hora.padStart(5, '0')}`);
+            const minimo = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            const maximo = new Date();
+            maximo.setDate(maximo.getDate() + 7);
+            maximo.setHours(23, 59, 59, 999);
+            return turno >= minimo && turno <= maximo;
+        }
+
         function renderDynamicCalendar() {
             generatedCalendarDays = [];
             const dayNamesShort = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
             const today = new Date();
 
-            for (let i = 0; i < 14 && generatedCalendarDays.length < 6; i++) {
+            for (let i = 0; i <= 7; i++) {
                 const d = new Date(today);
                 d.setDate(today.getDate() + i);
                 const dow = d.getDay();
                 const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                 const dayConfig = appData.weeklySchedule[dow];
                 const isBlocked = appData.blockedDates.includes(iso);
+                const slots = (dayConfig?.enabled ? dayConfig.slots : []).filter(t => enPlazo(iso, t));
 
-                if (dayConfig && dayConfig.enabled && dayConfig.slots.length > 0) {
+                if (slots.length > 0) {
                     generatedCalendarDays.push({
                         iso,
                         short: dayNamesShort[dow],
                         num: d.getDate(),
                         label: formatDateLabel(iso),
                         blocked: isBlocked,
-                        slots: [...dayConfig.slots].sort()
+                        slots: slots.sort()
                     });
                 }
             }
@@ -863,6 +960,8 @@
 
             const availableDays = generatedCalendarDays.filter(d => !d.blocked);
             if (availableDays.length === 0) {
+                bookingState.dateISO = '';
+                bookingState.time = '';
                 daysContainer.innerHTML = `<p class="col-span-full text-sm text-slate-500 p-4 bg-slate-50 rounded-xl border border-slate-200">No hay días disponibles en este momento.</p>`;
                 return;
             }
@@ -876,7 +975,6 @@
             generatedCalendarDays.forEach(day => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-
                 if (day.blocked) {
                     btn.disabled = true;
                     btn.className = 'flex flex-col items-center justify-center py-3 px-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed';
@@ -914,7 +1012,6 @@
                 const isBooked = appData.bookings.some(b => b.dateISO === activeDay.iso && b.time === slotTime);
                 const btn = document.createElement('button');
                 btn.type = 'button';
-
                 if (isBooked) {
                     btn.disabled = true;
                     btn.className = 'py-3 px-4 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-sm font-medium cursor-not-allowed flex items-center justify-between';
@@ -945,9 +1042,7 @@
             goToStep(3);
         }
 
-        // ------------------------------------------
         // TURNERO: PASO 3 (ARCHIVO PDF / IMAGEN Y CONFIRMACIÓN)
-        // ------------------------------------------
         function handleFileSelect(input) {
             const file = input.files && input.files[0];
             if (!file) return;
@@ -985,7 +1080,7 @@
             sizeEl.textContent = `${(bookingState.file.size / 1024).toFixed(1)} KB`;
 
             if (bookingState.file.type === 'application/pdf' || bookingState.file.name.toLowerCase().endsWith('.pdf')) {
-                thumb.innerHTML = `<div class="flex flex-col items-center text-rose-600"><i data-lucide="file-text" class="w-6 h-6"></i><span class="text-[9px] font-extrabold">PDF</span></div>`;
+                thumb.innerHTML = '<div class="flex flex-col items-center text-rose-600"><i data-lucide="file-text" class="w-6 h-6"></i><span class="text-[9px] font-extrabold">PDF</span></div>';
             } else {
                 thumb.innerHTML = `<img src="${bookingState.file.dataUrl}" alt="Vista previa" class="w-full h-full object-cover">`;
             }
@@ -999,6 +1094,18 @@
         }
 
         async function confirmBooking() {
+            // 1. Honeypot anti-bots (si un bot completó el campo oculto, frenamos en silencio)
+            if (document.getElementById('bot-honeypot')?.value.trim()) {
+                return;
+            }
+
+            // 2. Freno de ráfagas por navegador (60 segundos)
+            const lastSubmit = Number(localStorage.getItem('eloy_last_booking_at') || '0');
+            if (Date.now() - lastSubmit < 60000) {
+                showToast('Esperá un minuto antes de enviar otra reserva.');
+                return;
+            }
+
             const name = document.getElementById('input-student-name').value.trim();
             const whatsapp = document.getElementById('input-whatsapp').value.trim();
             const topic = document.getElementById('input-topic').value.trim();
@@ -1009,6 +1116,21 @@
                 return;
             }
             errorEl.classList.add('hidden');
+
+            // 3. Captcha anti-bots
+            const respuestaCaptcha = (document.getElementById('captcha-answer')?.value || '').trim().toUpperCase();
+            if (respuestaCaptcha !== expectedCaptcha) {
+                refreshCaptcha();
+                showToast('El código de verificación no es correcto. Intentá de nuevo.');
+                return;
+            }
+
+            if (!bookingState.time || !enPlazo(bookingState.dateISO, bookingState.time)) {
+                bookingState.time = '';
+                goToStep(2);
+                showToast('Ese horario ya no está disponible. Elegí otro.');
+                return;
+            }
 
             bookingState.studentName = name;
             bookingState.whatsapp = whatsapp;
@@ -1046,6 +1168,8 @@
                 appData.bookings.unshift({ id: String(Date.now()), ...newBooking });
             }
 
+            localStorage.setItem('eloy_last_booking_at', String(Date.now()));
+
             document.getElementById('booking-step-3').classList.add('hidden');
             document.getElementById('booking-progress-bar').classList.add('hidden');
             document.getElementById('booking-confirmation').classList.remove('hidden');
@@ -1057,7 +1181,6 @@
             document.getElementById('conf-student').textContent = `${newBooking.studentName} (${newBooking.booker})`;
             document.getElementById('conf-subject').textContent = `${newBooking.subject} • ${levelText}`;
             document.getElementById('conf-datetime').textContent = `${newBooking.dateLabel} a las ${newBooking.time} hs`;
-            document.getElementById('conf-meet-btn').href = newBooking.meetLink;
 
             const fileRow = document.getElementById('conf-file-row');
             if (newBooking.file) {
@@ -1082,17 +1205,15 @@
             goToStep(1);
         }
 
-        // ------------------------------------------
         // UTILIDADES
-        // ------------------------------------------
         function openWhatsAppModal() {
             const levelText = bookingState.level === 'Primaria'
                 ? `Primaria (${bookingState.primaryGrade})`
                 : bookingState.level;
             const fileText = bookingState.file ? `\n• Archivo adjunto: ${bookingState.file.name}` : '';
-            const msg = `¡Hola ${appData.profile.name}! Reservé una clase de apoyo:\n\n• Alumno: ${bookingState.studentName} (${bookingState.booker})\n• Materia: ${bookingState.subject} - ${levelText}\n• Fecha y hora: ${bookingState.dateLabel} a las ${bookingState.time} hs\n• Tema: ${bookingState.topic}${fileText}\n• Link Google Meet: ${bookingState.meetLink}`;
-
+            const msg = `¡Hola ${appData.profile.name}! Reservé una clase de apoyo:\n\n• Alumno: ${bookingState.studentName} (${bookingState.booker})\n• Materia: ${bookingState.subject} - ${levelText}\n• Fecha y hora: ${bookingState.dateLabel} a las ${bookingState.time} hs\n• Tema: ${bookingState.topic}${fileText}\n• Valor por hora: ${appData.profile.price}\n\nTe envío el comprobante de pago.`;
             const cleanPhone = (appData.profile.whatsapp || '').replace(/\D/g, '');
+
             document.getElementById('whatsapp-preview-text').textContent = msg;
             document.getElementById('whatsapp-direct-link').href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
             document.getElementById('whatsapp-modal').classList.remove('hidden');
@@ -1128,6 +1249,8 @@
 
         // Exponer funciones al ámbito global para los eventos inline del HTML
         Object.assign(window, {
+            refreshCaptcha,
+            appAlias: () => appData.profile.alias,
             bookingState,
             toggleMobileMenu,
             quickSelectSubject,
@@ -1146,6 +1269,26 @@
             toggleFaq,
             copyTextToClipboard
         });
+
+        const confirmarOriginal = confirmBooking;
+        let guardando = false;
+        window.confirmBooking = async () => {
+            if (guardando) return;
+            guardando = true;
+            const boton = document.querySelector('[onclick="confirmBooking()"]');
+            const textoOriginal = boton.innerHTML;
+            boton.disabled = true;
+            boton.style.opacity = '0.6';
+            boton.textContent = 'Guardando...';
+            try {
+                await confirmarOriginal();
+            } finally {
+                guardando = false;
+                boton.disabled = false;
+                boton.style.opacity = '';
+                boton.innerHTML = textoOriginal;
+            }
+        };
 
         window.addEventListener('load', initApp);
     </script>
